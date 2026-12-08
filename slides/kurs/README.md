@@ -20,8 +20,9 @@ Bauen:
 1. Grafiken erzeugen: `python3 grafiken.py`
 2. Decks erzeugen: `python3 decks.py`
 3. Rendern: `for d in automatisieren orchestrierung bausteine abrechnung betrieb zugangsdaten erster-workflow; do quarto render $d.qmd; done`
-4. Gerenderte HTML-Dateien committen. Der Buch-Workflow veröffentlicht sie unter
-   `https://kirenz.github.io/n8n-grundlagen/slides/kurs/<deck>.html`.
+4. Gerenderte HTML-Dateien committen und nach `kirenz/lernplattform`,
+   `apps/web/public/slides/n8n-grundlagen/` kopieren. Von dort zeigt die Plattform sie im
+   Folien-Reiter, und die Screencasts werden daraus aufgenommen.
 
 Die Sprechertexte der Screencasts stehen in `kirenz/lernplattform`,
 `docs/handoffs/n8n-grundlagen/screencasts/`. Preise stehen bewusst nicht auf den Folien.
