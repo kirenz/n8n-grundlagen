@@ -2,7 +2,7 @@
 
 - Deck: `slides/kurs/erster-workflow.qmd` (gerendert `slides/kurs/erster-workflow.html`)
 - Kurs und Teil: n8n-Grundlagen · Erste Workflows
-- Quellenstand: Quell-Commit 7ba9359 (mit lokalen Änderungen in slides/kurs)
+- Quellenstand: Quell-Commit 240a540
 - Folien: Hauptteil 1 Titelfolie und 2 Inhaltsfolien; kein Q&A- oder Reserveteil
 
 ## Titelfolie

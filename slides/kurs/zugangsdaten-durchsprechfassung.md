@@ -2,7 +2,7 @@
 
 - Deck: `slides/kurs/zugangsdaten.qmd` (gerendert `slides/kurs/zugangsdaten.html`)
 - Kurs und Teil: n8n-Grundlagen · Erste Workflows
-- Quellenstand: Quell-Commit 7ba9359 (mit lokalen Änderungen in slides/kurs)
+- Quellenstand: Quell-Commit 240a540
 - Folien: Hauptteil 1 Titelfolie und 2 Inhaltsfolien; kein Q&A- oder Reserveteil
 
 ## Titelfolie
