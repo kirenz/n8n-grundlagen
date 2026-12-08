@@ -1,0 +1,1110 @@
+/*-- scss:defaults --*/
+
+
+$font-family-sans-serif: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 600;
+$font-weight-extra-bold: 700;
+$line-height-base: 1.6;
+$letter-spacing: -0.01em;
+
+$color-background: #24273a;
+$color-background-top: #303449;
+$color-surface: #161a24;
+$color-surface-elevated: #1e2332;
+$color-text: #cad3f5;
+$color-text-strong: #ffffff;
+$color-text-muted: #9ba3ba;
+$color-border: #2a2f3e;
+$shadow-soft: 0 24px 48px rgba(5, 7, 12, 0.55);
+
+
+$accent-green: #8bd5ca;
+$accent-lime: #a6da95;
+$accent-orange: #f5a97f;
+$accent-blue: #b7bdf8;
+$accent-violet: #c6a0f6;
+$accent-gray: #5c6174;
+
+/*-- scss:rules --*/
+body,
+.reveal-viewport {
+  background: radial-gradient(140% 160% at 80% -10%, $color-background-top 0%, $color-background 58%, #05070c 100%);
+  color: $color-text;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: $letter-spacing;
+}
+
+.reveal {
+  font-family: $font-family-sans-serif;
+  color: $color-text;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .title {
+    color: $color-text-strong;
+    font-weight: $font-weight-bold;
+    letter-spacing: -0.012em;
+  }
+
+  h1 {
+    font-size: 1.3em;
+    margin-bottom: 0.35em;
+  }
+
+  h2 {
+    font-size: 1.15em;
+    margin-bottom: 0.75em;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: $font-weight-medium;
+  }
+
+  p,
+  ul,
+  ol,
+  li {
+    font-size: 1.0em;
+    color: $color-text;
+  }
+
+  strong,
+  b {
+    color: $color-text-strong;
+    font-weight: $font-weight-bold;
+  }
+
+  a {
+    color: $accent-blue;
+    text-decoration: none;
+
+    &:hover {
+      color: lighten($accent-blue, 8%);
+      text-shadow: 0 0 18px rgba($accent-blue, 0.3);
+    }
+  }
+
+  blockquote {
+    background: rgba($color-surface, 0.55);
+    border-left: 4px solid $accent-blue;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    color: $color-text;
+    padding: 1.2em 1.5em;
+  }
+
+  table {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+
+    th,
+    td {
+      border-color: $color-border;
+      color: $color-text;
+    }
+
+    th {
+      background: rgba($accent-blue, 0.12);
+      color: $color-text-strong;
+    }
+  }
+
+  code,
+  pre {
+    background: $color-surface-elevated;
+    border-radius: 10px;
+    color: $accent-blue;
+    padding: 0.05em 0.35em;
+  }
+
+  .reveal-code {
+    box-shadow: inset 0 0 0 1px rgba($accent-blue, 0.12);
+  }
+
+  .slide-number,
+  .footer {
+    color: $color-text-muted;
+  }
+
+  .callout-note,
+  .callout-tip,
+  .callout-important,
+  .callout-warning {
+    background: rgba($color-surface, 0.8);
+    border: 1px solid rgba($accent-blue, 0.15);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+    color: $color-text;
+
+    .callout-title {
+      color: $accent-lime;
+      font-weight: $font-weight-medium;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+  }
+}
+
+.reveal .slides {
+  text-shadow: none;
+}
+
+.reveal :where(ul > li)::marker,
+.reveal :where(ol > li)::marker {
+  color: $accent-gray;
+  font-size: 0.78em;
+}
+
+.reveal .columns ul > li::marker,
+.reveal .columns ol > li::marker {
+  font-size: inherit;
+}
+
+/* Accent utilities */
+.accent-lime {
+  color: $accent-lime;
+  font-weight: $font-weight-bold;
+}
+
+.accent-green {
+  color: $accent-green;
+  font-weight: $font-weight-bold;
+}
+
+.accent-orange {
+  color: $accent-orange;
+  font-weight: $font-weight-bold;
+}
+
+.accent-blue {
+  color: $accent-blue;
+  font-weight: $font-weight-bold;
+}
+
+.accent-violet {
+  color: $accent-violet;
+  font-weight: $font-weight-bold;
+}
+
+.text-muted {
+  color: $color-text-muted;
+}
+
+.neon-pill {
+  background: rgba($accent-lime, 0.12);
+  border: 1px solid rgba($accent-lime, 0.4);
+  border-radius: 999px;
+  color: $accent-lime;
+  display: inline-block;
+  font-size: 0.55em;
+  font-weight: $font-weight-medium;
+  letter-spacing: 0.01em;
+  padding: 0.35em 0.9em;
+  text-transform: uppercase;
+}
+
+/* Feature cards */
+.features {
+  padding-bottom: 2em;
+
+  @media (min-width: 800px) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 0 0 0 -30px;
+    width: calc(100% + 30px);
+  }
+}
+
+.features .feature {
+  background: linear-gradient(145deg, rgba(26, 30, 44, 0.95) 0%, rgba(18, 22, 33, 0.95) 100%);
+  border-radius: 16px;
+  border: 1px solid rgba($accent-blue, 0.08);
+  box-shadow: $shadow-soft;
+  color: $color-text;
+  font-size: 24px;
+  margin: 20px 0 0 30px;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  width: calc(33% - 30px);
+
+  &:hover {
+    box-shadow: 0 32px 60px rgba(0, 0, 0, 0.55);
+    transform: translateY(-6px);
+  }
+
+  h3 {
+    margin-top: 0;
+  }
+
+  p {
+    align-items: center;
+    display: flex;
+    flex-grow: 1;
+    justify-content: center;
+    margin: 1em;
+    padding: 0 10px;
+    text-align: center;
+  }
+
+  img {
+    border-bottom: 1px solid rgba($accent-blue, 0.06);
+    border-radius: 16px 16px 0 0;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+}
+
+.feature-header {
+  background: rgba($accent-blue, 0.12);
+  border-radius: 16px 16px 0 0;
+  color: $color-text-strong;
+  font-weight: $font-weight-bold;
+  padding: 12px 18px;
+  text-align: center;
+}
+
+/* Typography helpers */
+.reveal p {
+  font-size: 0.8em;
+}
+
+.tiny-text {
+  font-size: 0.58em;
+  color: $color-text-muted;
+}
+
+.small-text,
+.small-text ul,
+.small-text ol,
+.small-text li {
+  font-size: 0.75em;
+}
+
+.custom-small,
+.custom-small ul,
+.custom-small ol,
+.custom-small li {
+  font-size: 0.7em;
+}
+
+.custom-small p {
+  font-size: 0.7em;
+}
+
+.reveal .table-of-contents,
+.reveal #toc,
+.reveal .toc,
+.reveal .table-of-contents ul,
+.reveal #toc ul,
+.reveal .toc ul,
+.reveal .table-of-contents li,
+.reveal #toc li,
+.reveal .toc li,
+.reveal .table-of-contents a,
+.reveal #toc a,
+.reveal .toc a {
+  font-size: 0.6em !important;
+}
+
+.reveal .columns .column.custom-small ul,
+.reveal .columns .column.custom-small ol,
+.reveal .columns .column.custom-small li,
+.reveal .columns .column.custom-small p {
+  font-size: 0.7em !important;
+  margin-bottom: 0.4em;
+}
+
+.reveal .columns .column ul,
+.reveal .columns .column ol,
+.reveal .columns .column li,
+.reveal .columns .column p {
+  font-size: 0.78em;
+  margin-bottom: 0.45em;
+}
+
+/* Screenshot highlight */
+$highlight-color: $accent-orange;
+
+.screenshot-container {
+  display: inline-block;
+  position: relative;
+
+  .highlight-box {
+    background-color: rgba($highlight-color, 0.15);
+    border: 3px solid $highlight-color;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba($highlight-color, 0.35);
+    box-sizing: border-box;
+    position: absolute;
+  }
+}
+
+/* Slide-scale utilities */
+.reveal section.smaller .columns .column ul,
+.reveal section.smaller .columns .column ol,
+.reveal section.smaller .columns .column li,
+.reveal section.smaller .columns .column li p,
+.reveal section.larger .columns .column ul,
+.reveal section.larger .columns .column ol,
+.reveal section.larger .columns .column li,
+.reveal section.larger .columns .column li p {
+  font-size: 1em !important;
+  line-height: 1.35;
+}
+
+/* Media tweaks */
+.reveal img {
+  border-radius: 12px;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.45);
+}
+
+.reveal .fade-up {
+  animation-duration: 600ms !important;
+}
+
+/* Footer */
+.reveal .footer {
+  border-top: 1px solid rgba($color-border, 0.5);
+  margin-top: 1em;
+  padding-top: 0.5em;
+}
+
+.glow-circle {
+  align-items: center;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+}
+
+.glow-circle--xl {
+  height: 500px;
+  width: 500px;
+}
+
+.glow-circle--lg {
+  height: 350px;
+  width: 350px;
+}
+
+.glow-circle--md {
+  height: 200px;
+  width: 200px;
+}
+
+.glow-circle--xs {
+  height: 80px;
+  width: 80px;
+}
+
+.glow-circle--blue {
+  background: radial-gradient(circle at 20% 20%, rgba($accent-blue, 0.85), rgba(15, 20, 32, 0.95));
+  border: 1px solid rgba($accent-blue, 0.6);
+  box-shadow: 0 0 70px rgba($accent-blue, 0.35);
+  color: $color-text-strong;
+}
+
+.glow-circle--violet {
+  background: radial-gradient(circle at 20% 20%, rgba($accent-violet, 0.8), rgba(18, 16, 34, 0.92));
+  border: 1px solid rgba($accent-violet, 0.55);
+  box-shadow: 0 0 70px rgba($accent-violet, 0.32);
+  color: $color-text-strong;
+}
+
+.glow-circle--teal {
+  background: radial-gradient(circle at 20% 20%, rgba(64, 202, 210, 0.9), rgba(13, 24, 30, 0.92));
+  border: 1px solid rgba(64, 202, 210, 0.55);
+  box-shadow: 0 0 70px rgba(64, 202, 210, 0.32);
+  color: $color-text-strong;
+}
+
+.glow-circle--lime {
+  background: radial-gradient(circle at 20% 20%, rgba($accent-lime, 0.8), rgba(20, 24, 14, 0.92));
+  border: 1px solid rgba($accent-lime, 0.55);
+  box-shadow: 0 0 70px rgba($accent-lime, 0.28);
+  color: $color-text-strong;
+}
+
+.glow-circle__label {
+  color: inherit;
+  font-weight: $font-weight-bold;
+  left: 0;
+  letter-spacing: -0.01em;
+  position: absolute;
+  right: 0;
+}
+
+/* Animated background for title slide */
+@keyframes float-particle {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translate(30px, -30px);
+    opacity: 1;
+  }
+  66% {
+    transform: translate(-20px, 20px);
+    opacity: 0.85;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(100px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(100px) rotate(-360deg);
+  }
+}
+
+.animated-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+
+    &.particle-1 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba($accent-blue, 0.35), rgba($accent-blue, 0.15) 50%, transparent 70%);
+      top: 10%;
+      left: 15%;
+      animation: float-particle 20s ease-in-out infinite;
+    }
+
+    &.particle-2 {
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba($accent-violet, 0.3), rgba($accent-violet, 0.12) 50%, transparent 70%);
+      top: 30%;
+      left: 45%;
+      animation: float-particle 25s ease-in-out infinite reverse;
+      animation-delay: -5s;
+    }
+
+    &.particle-3 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba($accent-lime, 0.28), rgba($accent-lime, 0.1) 50%, transparent 70%);
+      top: 60%;
+      left: 25%;
+      animation: float-particle 30s ease-in-out infinite;
+      animation-delay: -10s;
+    }
+
+    &.particle-4 {
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba($accent-orange, 0.32), rgba($accent-orange, 0.13) 50%, transparent 70%);
+      top: 55%;
+      right: 40%;
+      animation: float-particle 22s ease-in-out infinite;
+      animation-delay: -15s;
+    }
+
+    &.particle-5 {
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba($accent-blue, 0.3), rgba($accent-blue, 0.12) 50%, transparent 70%);
+      top: 20%;
+      right: 15%;
+      animation: float-particle 28s ease-in-out infinite;
+      animation-delay: -8s;
+    }
+
+    &.particle-6 {
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba($accent-violet, 0.28), rgba($accent-violet, 0.1) 50%, transparent 70%);
+      top: 40%;
+      right: 10%;
+      animation: float-particle 24s ease-in-out infinite reverse;
+      animation-delay: -12s;
+    }
+
+    &.particle-7 {
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, rgba($accent-lime, 0.26), rgba($accent-lime, 0.1) 50%, transparent 70%);
+      top: 70%;
+      left: 35%;
+      animation: float-particle 26s ease-in-out infinite;
+      animation-delay: -18s;
+    }
+
+    &.particle-8 {
+      width: 210px;
+      height: 210px;
+      background: radial-gradient(circle, rgba($accent-orange, 0.3), rgba($accent-orange, 0.12) 50%, transparent 70%);
+      top: 65%;
+      right: 25%;
+      animation: float-particle 23s ease-in-out infinite reverse;
+      animation-delay: -7s;
+    }
+  }
+
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+
+    &.orb-1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba($accent-blue, 0.18), rgba($accent-blue, 0.08) 60%, transparent);
+      top: -150px;
+      right: -150px;
+      animation: pulse-glow 8s ease-in-out infinite;
+    }
+
+    &.orb-2 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba($accent-violet, 0.15), rgba($accent-violet, 0.06) 60%, transparent);
+      bottom: -150px;
+      left: -150px;
+      animation: pulse-glow 10s ease-in-out infinite;
+      animation-delay: -3s;
+    }
+
+    &.orb-3 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba($accent-lime, 0.16), rgba($accent-lime, 0.06) 60%, transparent);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse-glow 12s ease-in-out infinite;
+      animation-delay: -6s;
+    }
+  }
+}
+
+/* Grid Background Animation */
+@keyframes grid-pulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.grid-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba($accent-blue, 0.25) 2px, transparent 2px),
+    linear-gradient(90deg, rgba($accent-blue, 0.25) 2px, transparent 2px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 1;
+  animation: grid-pulse 4s ease-in-out infinite;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba($accent-blue, 0.3), rgba($accent-violet, 0.15) 50%, transparent 80%);
+    animation: pulse-glow 6s ease-in-out infinite;
+  }
+}
+
+/* Neural Network Background */
+@keyframes connect-pulse {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes node-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.neural-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+
+  .node {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: $accent-blue;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba($accent-blue, 0.6);
+    animation: node-float 6s ease-in-out infinite;
+
+    &.node-1 { top: 20%; left: 15%; animation-delay: 0s; }
+    &.node-2 { top: 30%; left: 45%; animation-delay: -1s; background: $accent-violet; box-shadow: 0 0 20px rgba($accent-violet, 0.6); }
+    &.node-3 { top: 50%; left: 25%; animation-delay: -2s; background: $accent-lime; box-shadow: 0 0 20px rgba($accent-lime, 0.6); }
+    &.node-4 { top: 60%; left: 60%; animation-delay: -3s; background: $accent-orange; box-shadow: 0 0 20px rgba($accent-orange, 0.6); }
+    &.node-5 { top: 70%; left: 35%; animation-delay: -4s; }
+    &.node-6 { top: 40%; right: 20%; animation-delay: -1.5s; background: $accent-violet; box-shadow: 0 0 20px rgba($accent-violet, 0.6); }
+    &.node-7 { top: 80%; right: 25%; animation-delay: -2.5s; background: $accent-lime; box-shadow: 0 0 20px rgba($accent-lime, 0.6); }
+    &.node-8 { top: 25%; right: 40%; animation-delay: -3.5s; }
+  }
+
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    line {
+      stroke-width: 1;
+      opacity: 0.3;
+      animation: connect-pulse 4s ease-in-out infinite;
+
+      &:nth-child(2) { animation-delay: -0.5s; }
+      &:nth-child(3) { animation-delay: -1s; }
+      &:nth-child(4) { animation-delay: -1.5s; }
+      &:nth-child(5) { animation-delay: -2s; }
+      &:nth-child(6) { animation-delay: -2.5s; }
+    }
+  }
+}
+
+/* Gradient Waves Background */
+@keyframes wave-shift {
+  0% {
+    transform: translateX(-50%) translateY(-50%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(-50%) translateY(-50%) rotate(360deg);
+  }
+}
+
+@keyframes wave-pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.gradient-waves {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+
+  .wave {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 900px;
+    height: 900px;
+    border-radius: 40%;
+    filter: blur(60px);
+
+    &.wave-1 {
+      background: radial-gradient(circle, rgba($accent-blue, 0.7), rgba($accent-blue, 0.4) 50%, transparent 70%);
+      animation: wave-shift 30s linear infinite, wave-pulse 8s ease-in-out infinite;
+    }
+
+    &.wave-2 {
+      background: radial-gradient(circle, rgba($accent-violet, 0.65), rgba($accent-violet, 0.35) 50%, transparent 70%);
+      animation: wave-shift 40s linear infinite reverse, wave-pulse 10s ease-in-out infinite;
+      animation-delay: -5s;
+    }
+
+    &.wave-3 {
+      background: radial-gradient(circle, rgba($accent-lime, 0.6), rgba($accent-lime, 0.3) 50%, transparent 70%);
+      animation: wave-shift 35s linear infinite, wave-pulse 12s ease-in-out infinite;
+      animation-delay: -10s;
+    }
+
+    &.wave-4 {
+      background: radial-gradient(circle, rgba(#f5a97f, 0.65), rgba(#f5a97f, 0.35) 50%, transparent 70%);
+      animation: wave-shift 32s linear infinite reverse, wave-pulse 9s ease-in-out infinite;
+      animation-delay: -3s;
+    }
+
+    &.wave-5 {
+      background: radial-gradient(circle, rgba(#b7bdf8, 0.6), rgba(#b7bdf8, 0.3) 50%, transparent 70%);
+      animation: wave-shift 38s linear infinite, wave-pulse 11s ease-in-out infinite;
+      animation-delay: -7s;
+    }
+
+    &.wave-6 {
+      background: radial-gradient(circle, rgba(#ff6b9d, 0.55), rgba(#ff6b9d, 0.25) 50%, transparent 70%);
+      animation: wave-shift 42s linear infinite reverse, wave-pulse 13s ease-in-out infinite;
+      animation-delay: -12s;
+    }
+  }
+}
+
+/* Minimal Particles for Section Slides */
+.section-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+
+    &.particle-1 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba($accent-blue, 0.5), rgba($accent-blue, 0.2) 50%, transparent 70%);
+      top: 15%;
+      right: 10%;
+      animation: float-particle 25s ease-in-out infinite;
+    }
+
+    &.particle-2 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba($accent-violet, 0.45), rgba($accent-violet, 0.18) 50%, transparent 70%);
+      bottom: 10%;
+      left: 15%;
+      animation: float-particle 30s ease-in-out infinite reverse;
+      animation-delay: -10s;
+    }
+  }
+
+  .glow-accent {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba($accent-lime, 0.35), rgba($accent-lime, 0.15) 50%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: pulse-glow 10s ease-in-out infinite;
+  }
+}
+
+/* Section slides with centered titles - automatic centering for bg-* states */
+html.bg-neural .reveal .slides section,
+html.bg-grid .reveal .slides section,
+html.bg-waves .reveal .slides section,
+html.bg-section .reveal .slides section,
+html.bg-animated .reveal .slides section {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  height: 100% !important;
+  width: 100% !important;
+  position: relative !important;
+  padding: 0 !important;
+
+  h1, h2 {
+    font-size: 3.5em !important;
+    font-weight: $font-weight-bold;
+    color: $color-text-strong;
+    margin: 0 !important;
+    position: relative !important;
+    z-index: 10;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    width: 100%;
+  }
+
+  p, div:not([class*="background"]):not([class*="neural"]):not([class*="grid"]):not([class*="wave"]):not([class*="particle"]) {
+    display: none;
+  }
+}
+
+/* Animated backgrounds activation via data-state */
+
+/* Neural Network Background - activated when slide has data-state="bg-neural" */
+html.bg-neural .reveal .slides section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(circle 4px at 20% 20%, rgba($accent-blue, 1) 50%, transparent 50%),
+    radial-gradient(circle 4px at 30% 45%, rgba($accent-violet, 1) 50%, transparent 50%),
+    radial-gradient(circle 4px at 50% 25%, rgba($accent-lime, 1) 50%, transparent 50%),
+    radial-gradient(circle 4px at 60% 60%, rgba($accent-orange, 1) 50%, transparent 50%),
+    radial-gradient(circle 4px at 70% 35%, rgba($accent-blue, 1) 50%, transparent 50%),
+    radial-gradient(circle 4px at 40% 80%, rgba($accent-violet, 1) 50%, transparent 50%),
+    radial-gradient(circle 4px at 80% 25%, rgba($accent-lime, 1) 50%, transparent 50%),
+    radial-gradient(circle 4px at 25% 60%, rgba($accent-blue, 1) 50%, transparent 50%);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 20px rgba($accent-blue, 0.6));
+  z-index: 0;
+  pointer-events: none;
+  animation: node-float 6s ease-in-out infinite;
+}
+
+/* Grid Background - activated when slide has data-state="bg-grid" */
+html.bg-grid .reveal .slides section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba($accent-blue, 0.25) 2px, transparent 2px),
+    linear-gradient(90deg, rgba($accent-blue, 0.25) 2px, transparent 2px),
+    radial-gradient(circle at 50% 50%, rgba($accent-blue, 0.3), rgba($accent-violet, 0.15) 50%, transparent 80%);
+  background-size: 60px 60px, 60px 60px, 100% 100%;
+  z-index: 0;
+  pointer-events: none;
+  animation: grid-pulse 4s ease-in-out infinite;
+}
+
+/* Gradient Waves Background - activated when slide has data-state="bg-waves" */
+html.bg-waves .reveal .slides section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 900px 900px at 30% 50%, rgba($accent-blue, 0.4), transparent 60%),
+    radial-gradient(ellipse 800px 800px at 70% 50%, rgba($accent-violet, 0.35), transparent 60%),
+    radial-gradient(ellipse 850px 850px at 50% 30%, rgba($accent-lime, 0.3), transparent 60%);
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(50px);
+  animation: wave-pulse 8s ease-in-out infinite;
+}
+
+/* Section Particles - activated when slide has data-state="bg-section" */
+html.bg-section .reveal .slides section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle 140px at 85% 15%, rgba($accent-blue, 0.5), rgba($accent-blue, 0.2) 50%, transparent 70%),
+    radial-gradient(circle 160px at 15% 85%, rgba($accent-violet, 0.45), rgba($accent-violet, 0.18) 50%, transparent 70%),
+    radial-gradient(circle 250px at 50% 50%, rgba($accent-lime, 0.35), rgba($accent-lime, 0.15) 50%, transparent 70%);
+  filter: blur(60px);
+  z-index: 0;
+  pointer-events: none;
+  animation: pulse-glow 10s ease-in-out infinite;
+}
+
+/* Animated Background (Full) - activated when slide has data-state="bg-animated" */
+html.bg-animated .reveal .slides section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle 175px at 15% 10%, rgba($accent-blue, 0.5), rgba($accent-blue, 0.2) 50%, transparent 70%),
+    radial-gradient(circle 140px at 80% 60%, rgba($accent-violet, 0.45), rgba($accent-violet, 0.18) 50%, transparent 70%),
+    radial-gradient(circle 160px at 25% 85%, rgba($accent-lime, 0.4), rgba($accent-lime, 0.15) 50%, transparent 70%),
+    radial-gradient(circle 125px at 90% 40%, rgba($accent-orange, 0.5), rgba($accent-orange, 0.2) 50%, transparent 70%),
+    radial-gradient(circle 250px at 95% -5%, rgba($accent-blue, 0.25), rgba($accent-blue, 0.1) 60%, transparent),
+    radial-gradient(circle 225px at -5% 95%, rgba($accent-violet, 0.2), rgba($accent-violet, 0.08) 60%, transparent);
+  filter: blur(40px);
+  z-index: 0;
+  pointer-events: none;
+  animation: float-particle 20s ease-in-out infinite;
+}
+
+section[id$="title-slide"] {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+
+  .animated-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+  }
+
+  .title {
+    font-size: 2.4em;
+    margin-bottom: 0.6em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .subtitle-container {
+    margin-top: 1.2em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .subtitle-button {
+    background: linear-gradient(120deg, rgba($accent-violet, 0.2), rgba($accent-blue, 0.1));
+    border: 1px solid rgba($accent-violet, 0.3);
+    border-radius: 40px;
+    color: $color-text;
+    display: inline-block;
+    font-size: 0.85em;
+    font-weight: $font-weight-normal;
+    letter-spacing: -0.01em;
+    padding: 0.7em 1.6em;
+  }
+
+  .image-container {
+    margin-top: 2.6em;
+    position: relative;
+    z-index: 1;
+
+    img {
+      filter: drop-shadow(0 0 18px rgba($accent-blue, 0.35));
+    }
+  }
+}
+
+@mixin static-print-backgrounds {
+  .reveal .slides section,
+  .pdf-page section,
+  section[id$="title-slide"] {
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .reveal .slides section > .animated-background,
+  .reveal .slides section > .section-particles,
+  .reveal .slides section > .gradient-waves,
+  .reveal .slides section > .grid-background,
+  .reveal .slides section > .neural-background,
+  .pdf-page section > .animated-background,
+  .pdf-page section > .section-particles,
+  .pdf-page section > .gradient-waves,
+  .pdf-page section > .grid-background,
+  .pdf-page section > .neural-background,
+  section[id$="title-slide"] > .animated-background {
+    animation: none !important;
+    height: 100% !important;
+    inset: 0 !important;
+    left: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    top: 0 !important;
+    width: 100% !important;
+    z-index: 0 !important;
+  }
+
+  .reveal .slides section > .animated-background *,
+  .reveal .slides section > .section-particles *,
+  .reveal .slides section > .gradient-waves *,
+  .reveal .slides section > .grid-background *,
+  .reveal .slides section > .neural-background *,
+  .pdf-page section > .animated-background *,
+  .pdf-page section > .section-particles *,
+  .pdf-page section > .gradient-waves *,
+  .pdf-page section > .grid-background *,
+  .pdf-page section > .neural-background *,
+  section[id$="title-slide"] > .animated-background * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal .slides section > .grid-background::after,
+  .pdf-page section > .grid-background::after {
+    animation: none !important;
+  }
+
+  .reveal .slides section > :not(.animated-background):not(.section-particles):not(.gradient-waves):not(.grid-background):not(.neural-background),
+  .pdf-page section > :not(.animated-background):not(.section-particles):not(.gradient-waves):not(.grid-background):not(.neural-background),
+  section[id$="title-slide"] > :not(.animated-background) {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+html.print-pdf {
+  @include static-print-backgrounds;
+}
+
+@media print {
+  @include static-print-backgrounds;
+}

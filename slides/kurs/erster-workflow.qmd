@@ -1,0 +1,46 @@
+---
+title: "Der erste Workflow"
+subtitle: "n8n-Grundlagen · Erste Workflows"
+author: "Prof. Dr. Jan Kirenz"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    theme: [default, theme/original-theme.scss]
+    css:
+      - theme/fonts/fonts.css
+      - theme/semester.css
+      - theme/assist.css
+      - kurs.css
+    include-after-body:
+      - text: '<script src="theme/assist.js"></script>'
+    template-partials:
+      - theme/title-slide.html
+    toc: false
+    embed-resources: true
+    html-math-method: mathml
+    incremental: false
+    navigation-mode: linear
+    transition: none
+    background-transition: fade
+    scrollable: true
+    slide-number: false
+    footer: "n8n-Grundlagen | Der erste Workflow"
+---
+
+## Ein Item wandert durch fünf Stationen {#stationen .assist-slide}
+
+{{< include includes/erster-workflow/stationen.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: die fünf Stationen in der Reihenfolge des Datenflusses, der manuelle Trigger lavender. Klick 1: Receive email erzeugt ein Item, einen Datensatz mit vier Feldern: sender, subject, text, received_at. Klick 2: Send confirmation trägt bei To Email den Ausdruck {{ $json.sender }} ein; $json liest aus dem direkt vorigen Knoten. Klick 3: Kernaussage. Ausdrücke stehen in doppelten geschweiften Klammern und werden beim Lauf ausgewertet. Überleitung: Was passiert, wenn ein Knoten dazwischen liegt?
+:::
+
+## Liegt ein Knoten dazwischen, braucht der Ausdruck den Knotennamen {#knotenname .assist-slide}
+
+{{< include includes/erster-workflow/knotenname.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: dieselben Stationen, Prepare table entry braucht den Absender. Klick 1: {{ $json.sender }} liest hier aus Send confirmation, dort gibt es kein Feld sender, die Spalte bleibt leer. Klick 2: Der Ausdruck mit Knotennamen $('Receive email').item.json.sender liest gezielt aus Receive email. Klick 3: Kernaussage; heißt der Knoten noch Edit Fields, findet der Ausdruck nichts, deshalb jeden Knoten sofort umbenennen. Überleitung: Zurück in die Lektion, dort wird der Workflow Schritt für Schritt gebaut.
+:::

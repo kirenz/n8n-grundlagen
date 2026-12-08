@@ -1,0 +1,46 @@
+---
+title: "Credentials sicher vorbereiten"
+subtitle: "n8n-Grundlagen · Erste Workflows"
+author: "Prof. Dr. Jan Kirenz"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    theme: [default, theme/original-theme.scss]
+    css:
+      - theme/fonts/fonts.css
+      - theme/semester.css
+      - theme/assist.css
+      - kurs.css
+    include-after-body:
+      - text: '<script src="theme/assist.js"></script>'
+    template-partials:
+      - theme/title-slide.html
+    toc: false
+    embed-resources: true
+    html-math-method: mathml
+    incremental: false
+    navigation-mode: linear
+    transition: none
+    background-transition: fade
+    scrollable: true
+    slide-number: false
+    footer: "n8n-Grundlagen | Credentials sicher vorbereiten"
+---
+
+## Credentials liegen getrennt vom Workflow und lassen sich widerrufen {#arten .assist-slide}
+
+{{< include includes/zugangsdaten/arten.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: drei Knoten, Postfach lesen, Mail senden, Text mit Gemini. Klick 1: Jeder Knoten muss sich beim Dienst ausweisen; n8n speichert die Zugangsdaten als Credential getrennt vom Workflow, mehrfach nutzbar und geschützt. Klick 2: drei Arten, App-Passwort für das Postfach, OAuth mit Anmeldung beim Anbieter und begrenztem Zugriff, API-Schlüssel für Gemini aus AI Studio. Klick 3: Kernaussage. Für den ersten Durchlauf reicht eine simulierte Mail, echte Konten folgen später. Überleitung: drei Regeln.
+:::
+
+## Drei Regeln machen Credentials sicher {#regeln .assist-slide}
+
+{{< include includes/zugangsdaten/regeln.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: leer. Klick 1: Kein Hauptpasswort im Workflow. Klick 2: So wenig Rechte wie möglich, ein Credential bekommt nur, was der Workflow braucht. Klick 3: Test und Produktion trennen; dazu der Grundsatz, eine kompromittierte Instanz kann Mail, CRM und Datenbanken öffnen, und die Kernaussage. Überleitung: Zurück in die Lektion, dort wird ein eigener Zugang geplant.
+:::

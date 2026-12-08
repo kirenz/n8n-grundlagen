@@ -1,0 +1,46 @@
+---
+title: "Pro Execution statt pro Task"
+subtitle: "n8n-Grundlagen · Überblick"
+author: "Prof. Dr. Jan Kirenz"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    theme: [default, theme/original-theme.scss]
+    css:
+      - theme/fonts/fonts.css
+      - theme/semester.css
+      - theme/assist.css
+      - kurs.css
+    include-after-body:
+      - text: '<script src="theme/assist.js"></script>'
+    template-partials:
+      - theme/title-slide.html
+    toc: false
+    embed-resources: true
+    html-math-method: mathml
+    incremental: false
+    navigation-mode: linear
+    transition: none
+    background-transition: fade
+    scrollable: true
+    slide-number: false
+    footer: "n8n-Grundlagen | Pro Execution statt pro Task"
+---
+
+## Zapier und Make zählen Schritte, n8n zählt Durchläufe {#task-execution .assist-slide}
+
+{{< include includes/abrechnung/task-execution.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: ein Durchlauf eines Workflows mit 50 Schritten. Klick 1: Klassische Anbieter wie Zapier und Make rechnen pro Task ab, jeder ausgeführte Schritt zählt, also 50 Einheiten für diesen einen Durchlauf. Klick 2: n8n rechnet pro Execution ab, der ganze Durchlauf zählt einmal. Klick 3: Kernaussage, die Abrechnungslogik formt das Design. Preise ändern sich regelmäßig und stehen deshalb nicht auf der Folie; die Lektion nennt die Größenordnung. Überleitung: worauf die Wahl außerdem ankommt.
+:::
+
+## Neben der Abrechnung zählen Betrieb, KI-Knoten und Gesamtaufwand {#wahl .assist-slide}
+
+{{< include includes/abrechnung/wahl.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: Lizenzkosten als sichtbarster Posten. Klick 1: Betrieb, selbst betreiben lässt sich nur n8n, Zapier und Make laufen ausschließlich in der Cloud. Klick 2: KI-Knoten sind bei n8n Standard und bei klassischen Anbietern oft zugekauft, dort ist die Lernkurve flacher. Klick 3: Gesamtaufwand aus Einarbeitung, Pflege und Umzug, mit Kernaussage. Überleitung: Zurück in die Lektion, dort wird gerechnet.
+:::

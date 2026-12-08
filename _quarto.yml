@@ -23,6 +23,8 @@ project:
     - "agent-n8n/images/*"
     - "d2/*.svg"
     - "images/*.png"
+    # Kursdecks im Hausstil (eigenständige HTML-Dateien aus slides/kurs/decks.py)
+    - "slides/kurs/*.html"
 
 lang: de
 

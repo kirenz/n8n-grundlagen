@@ -1,0 +1,25 @@
+author: "Prof. Dr. Jan Kirenz"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    theme: [default, theme/original-theme.scss]
+    css:
+      - theme/fonts/fonts.css
+      - theme/semester.css
+      - theme/assist.css
+      - kurs.css
+    include-after-body:
+      - text: '<script src="theme/assist.js"></script>'
+    template-partials:
+      - theme/title-slide.html
+    toc: false
+    embed-resources: true
+    html-math-method: mathml
+    incremental: false
+    navigation-mode: linear
+    transition: none
+    background-transition: fade
+    scrollable: true
+    slide-number: false

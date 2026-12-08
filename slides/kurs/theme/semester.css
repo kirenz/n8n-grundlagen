@@ -1,0 +1,13 @@
+/* Ergänzungen zur bewährten Originalgestaltung. */
+.reveal .research-source {display:block;font-size:.42em;line-height:1.4;margin-top:1.2em;color:#b7bdf8}
+.reveal .new-research h2 {margin-bottom:.5em}
+.reveal .new-research .case-viz p {font-size:22px}
+.reveal .new-research .case-viz .cv-caption {font-size:16px}
+.reveal .new-research .case-viz .cv-controls {flex-wrap:wrap;gap:8px}
+.reveal .new-research .case-viz button {font-size:18px;padding:9px 12px}
+.reveal .new-research .case-viz svg {max-height:350px}
+.reveal .new-research .visual-lab .vl-status {font-size:23px}
+.reveal .new-research .visual-lab .vl-hint {font-size:18px}
+.reveal .new-research .visual-lab .vl-step small {font-size:18px}
+.reveal .new-research .visual-lab .vl-step strong {font-size:22px}
+.reveal .new-research .visual-lab .vl-loop {gap:8px}

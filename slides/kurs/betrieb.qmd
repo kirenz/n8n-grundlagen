@@ -1,0 +1,46 @@
+---
+title: "Cloud, Self-Hosted oder Managed?"
+subtitle: "n8n-Grundlagen · Überblick"
+author: "Prof. Dr. Jan Kirenz"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    theme: [default, theme/original-theme.scss]
+    css:
+      - theme/fonts/fonts.css
+      - theme/semester.css
+      - theme/assist.css
+      - kurs.css
+    include-after-body:
+      - text: '<script src="theme/assist.js"></script>'
+    template-partials:
+      - theme/title-slide.html
+    toc: false
+    embed-resources: true
+    html-math-method: mathml
+    incremental: false
+    navigation-mode: linear
+    transition: none
+    background-transition: fade
+    scrollable: true
+    slide-number: false
+    footer: "n8n-Grundlagen | Cloud, Self-Hosted oder Managed?"
+---
+
+## Die Betriebsformen unterscheiden sich darin, wer die Technik betreibt {#drei-wege .assist-slide}
+
+{{< include includes/betrieb/drei-wege.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: drei Betriebsformen, unten in allen dreien „Workflows baut Ihr Team“. Klick 1: Cloud, n8n betreibt die Instanz, Start in Minuten, keine Wartung; der Kurs nutzt die kostenlose Testphase. Klick 2: Managed Hosting, ein Anbieter betreibt die eigene Instanz ohne eigene Server-Pflege; Self-Hosted, das eigene Team kümmert sich um Updates, Backups, Zertifikate und Monitoring, dafür ohne Lizenzkosten. Klick 3: Kernaussage. Überleitung: drei Leitfragen für die Wahl.
+:::
+
+## Volumen, Datensouveränität und IT-Kapazität entscheiden die Wahl {#leitfragen .assist-slide}
+
+{{< include includes/betrieb/leitfragen.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: drei Leitfragen ohne Antworten. Klick 1: Volumen, in der Cloud steigen die Kosten mit den Executions, bei eigener Instanz bleiben die Server-Kosten gleich. Klick 2: Datensouveränität, in regulierten Branchen ist zu klären, wo Daten verarbeitet werden dürfen; EU-Rechenzentren erleichtern die DSGVO. Klick 3: IT-Kapazität, ohne IT passen Cloud oder Managed Hosting, eine ungepflegte Self-Host-Instanz wird zum Sicherheitsrisiko; Kernaussage, ein späterer Umzug bleibt möglich. Überleitung: Zurück in die Lektion, dort werden Fälle zugeordnet.
+:::

@@ -1,0 +1,46 @@
+---
+title: "Was sich automatisieren lässt"
+subtitle: "n8n-Grundlagen · Einstieg"
+author: "Prof. Dr. Jan Kirenz"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    theme: [default, theme/original-theme.scss]
+    css:
+      - theme/fonts/fonts.css
+      - theme/semester.css
+      - theme/assist.css
+      - kurs.css
+    include-after-body:
+      - text: '<script src="theme/assist.js"></script>'
+    template-partials:
+      - theme/title-slide.html
+    toc: false
+    embed-resources: true
+    html-math-method: mathml
+    incremental: false
+    navigation-mode: linear
+    transition: none
+    background-transition: fade
+    scrollable: true
+    slide-number: false
+    footer: "n8n-Grundlagen | Was sich automatisieren lässt"
+---
+
+## Ein fester Workflow übernimmt Schritte mit drei Merkmalen {#merkmale .assist-slide}
+
+{{< include includes/automatisieren/merkmale.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: das Montagsbeispiel aus dem Kundenservice, 23 Mails, je Mail drei Schritte, rechts die drei Merkmale. Klick 1: Bestätigen und Eintragen erfüllen alle drei Merkmale, ein fester Workflow kann sie übernehmen. Klick 2: Die inhaltliche Antwort fällt zwar regelmäßig an und läuft über digitale Systeme, ist aber nicht regelbasiert, weil jede Antwort ein Urteil im Einzelfall braucht. Klick 3: Kernaussage. Geprüft wird jeder Schritt einzeln. Überleitung: Was passiert mit Schritten ohne feste Regel?
+:::
+
+## Fehlt die feste Regel, übernimmt ein anderes Mittel {#mittel .assist-slide}
+
+{{< include includes/automatisieren/mittel.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: die feste Regel mit Bestätigen und Eintragen. Klick 1: KI-Schritt, ein Sprachmodell erkennt eine Beschwerde und schreibt einen Antwortentwurf; der Ablauf drumherum bleibt fest. Die Linie unten reicht von fest bis Urteil im Einzelfall. Klick 2: Ein Agent wählt seinen Weg je Fall, prüft Bestellstatus und Kulanzrichtlinie und macht einen Vorschlag; ein Mensch gibt ihn frei, weil das Ermessen Folgen hat. Klick 3: Kernaussage. Überleitung: Zurück in die Lektion, dort folgt die eigene Schrittliste.
+:::

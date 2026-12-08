@@ -1,0 +1,25 @@
+/* Ergänzungen für die Kursdecks „Produktiv mit einem Agenten arbeiten“.
+   Gemeinsames Bildvokabular: Ordner und Dateien yellow, Modell lavender, Ergebnis mint, Warnung peach. */
+.assist{--k-yellow:#eed49f}
+.assist svg .k-file{fill:#1b2033;stroke:#eed49f;stroke-width:2}
+.assist svg .k-folder{fill:rgba(238,212,159,.08);stroke:#eed49f;stroke-width:2}
+.assist svg .k-yellow{fill:#eed49f}
+.assist svg .k-lav{fill:#b7bdf8}
+.assist svg .k-chat-me{fill:#2a3350;stroke:#b7bdf8;stroke-width:2}
+.assist svg .k-chat-ai{fill:#161a2a;stroke:#465071;stroke-width:2}
+.assist svg .k-ok{fill:rgba(139,213,202,.12);stroke:#8bd5ca;stroke-width:3}
+.assist svg .k-warn{fill:rgba(245,169,127,.10);stroke:#f5a97f;stroke-width:3}
+.assist svg .k-gate{fill:rgba(245,169,127,.10);stroke:#f5a97f;stroke-width:3}
+.assist svg .k-arrow{fill:none;stroke:#a9b1ce;stroke-width:3;stroke-linecap:round}
+.assist svg .k-strike{stroke:#f5a97f;stroke-width:3}
+.assist svg text.k-xl{font-size:30px;font-weight:650;fill:#eef0ff}
+/* ausblenden oder abdunkeln, sobald Schritt N sichtbar ist */
+.assist .k-h1,.assist .k-h2,.assist .k-h3,.assist .k-dim1,.assist .k-dim2,.assist .k-dim3{transition:opacity .5s ease}
+.assist .as-f1.visible~svg .k-h1,.assist .as-f2.visible~svg .k-h2,.assist .as-f3.visible~svg .k-h3{opacity:0}
+.assist .as-f1.visible~svg .k-dim1,.assist .as-f2.visible~svg .k-dim2,.assist .as-f3.visible~svg .k-dim3{opacity:.3}
+/* gestaffeltes Einblenden innerhalb eines Schritts */
+.assist .k-t1{transition-delay:.12s!important}.assist .k-t2{transition-delay:.24s!important}.assist .k-t3{transition-delay:.36s!important}.assist .k-t4{transition-delay:.48s!important}.assist .k-t5{transition-delay:.6s!important}.assist .k-t6{transition-delay:.72s!important}
+@media print{.assist .k-h1,.assist .k-h2,.assist .k-h3{opacity:0!important}.assist .k-dim1,.assist .k-dim2,.assist .k-dim3{opacity:.3!important}.assist .as-s1,.assist .as-s2,.assist .as-s3{opacity:1!important}.assist svg .as-d1,.assist svg .as-d2,.assist svg .as-d3{stroke-dashoffset:0!important}}
+/* größere Bühne: die Grafiken nutzen die Höhe unter dem Titel */
+.reveal .assist-slide .assist svg{max-height:500px}
+.reveal .assist-slide .assist{margin-top:24px}

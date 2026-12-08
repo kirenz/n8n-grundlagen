@@ -1,0 +1,46 @@
+---
+title: "Was n8n im Kern leistet"
+subtitle: "n8n-Grundlagen · Überblick"
+author: "Prof. Dr. Jan Kirenz"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    theme: [default, theme/original-theme.scss]
+    css:
+      - theme/fonts/fonts.css
+      - theme/semester.css
+      - theme/assist.css
+      - kurs.css
+    include-after-body:
+      - text: '<script src="theme/assist.js"></script>'
+    template-partials:
+      - theme/title-slide.html
+    toc: false
+    embed-resources: true
+    html-math-method: mathml
+    incremental: false
+    navigation-mode: linear
+    transition: none
+    background-transition: fade
+    scrollable: true
+    slide-number: false
+    footer: "n8n-Grundlagen | Was n8n im Kern leistet"
+---
+
+## n8n verbindet vorhandene Werkzeuge zu einem laufenden Ablauf {#schicht .assist-slide}
+
+{{< include includes/orchestrierung/schicht.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: Formular, Postfach und Tabelle als getrennte Werkzeuge. Klick 1: Darunter liegt n8n als Schicht mit drei Schritten, Eingang erkennen, Bestätigung senden, Zeile schreiben; jeder Schritt spricht mit einem Werkzeug. Die Schritte werden im visuellen Editor zusammengeklickt, eigener Code ist möglich, aber nicht nötig. Klick 2: Ein KI-Modell wird als externer Dienst angebunden, n8n ist selbst kein Modell, auch kein Code-Editor und kein Data Warehouse. Klick 3: Kernaussage. Überleitung: Was sich für das Team ändert.
+:::
+
+## Mit n8n läuft jede Nachricht gleich, die Antwort bleibt beim Team {#vorher-nachher .assist-slide}
+
+{{< include includes/orchestrierung/vorher-nachher.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: drei Zeilen, Eingang bemerken, bestätigen und eintragen, Ergebnis. Klick 1: Von Hand schaut jemand irgendwann ins Postfach, tippt und überträgt; das Ergebnis hängt von der Tagesform ab. Klick 2: Mit n8n erkennt der Trigger jede Nachricht sofort, beide Schritte laufen automatisch, jede Nachricht wird gleich behandelt. Klick 3: Kernaussage. Überleitung: Zurück in die Lektion, dort folgt die Einordnung eigener Vorhaben.
+:::

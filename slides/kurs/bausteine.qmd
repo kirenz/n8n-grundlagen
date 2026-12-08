@@ -1,0 +1,46 @@
+---
+title: "Die vier Bausteine"
+subtitle: "n8n-Grundlagen · Überblick"
+author: "Prof. Dr. Jan Kirenz"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    theme: [default, theme/original-theme.scss]
+    css:
+      - theme/fonts/fonts.css
+      - theme/semester.css
+      - theme/assist.css
+      - kurs.css
+    include-after-body:
+      - text: '<script src="theme/assist.js"></script>'
+    template-partials:
+      - theme/title-slide.html
+    toc: false
+    embed-resources: true
+    html-math-method: mathml
+    incremental: false
+    navigation-mode: linear
+    transition: none
+    background-transition: fade
+    scrollable: true
+    slide-number: false
+    footer: "n8n-Grundlagen | Die vier Bausteine"
+---
+
+## Der Trigger startet die Kette, der Workflow ist die ganze Kette {#trigger-workflow .assist-slide}
+
+{{< include includes/bausteine/trigger-workflow.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: die Kette vom Kontaktformular, vier Schritte. Klick 1: Der erste Schritt ist der Trigger, er startet die Kette ohne Zutun. Trigger gibt es zeitgesteuert, app-spezifisch oder manuell zum Testen. Klick 2: Die Klammer um alle Schritte ist der Workflow. Klick 3: Kernaussage. Ein gespeicherter Workflow startet nicht von selbst, er braucht einen Trigger. Überleitung: das zweite Paar, Node und Execution.
+:::
+
+## Eine Node ist ein Schritt, eine Execution ein ganzer Durchlauf {#node-execution .assist-slide}
+
+{{< include includes/bausteine/node-execution.html >}}
+
+::: {.notes}
+Drei Klicks, etwa 2 Minuten. Ausgangsbild: dieselbe Kette. Klick 1: Ein einzelner Schritt ist eine Node, deutsch auch Knoten. Sie nimmt Daten vom vorigen Schritt an, führt eine Aktion aus und reicht das Ergebnis weiter. Klick 2: Jeder vollständige Durchlauf ist eine Execution und steht als eigene Zeile in der Liste, mit Status; der dritte Durchlauf zeigt einen Fehler in einem Schritt. Klick 3: Kernaussage. n8n protokolliert je Execution Eingangsdaten, Ergebnisse jeder Node und Fehler. Überleitung: Zurück in die Lektion, dort werden die vier Begriffe an neuen Beispielen geübt.
+:::
