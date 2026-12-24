@@ -18,11 +18,12 @@ Feld- und Knotennamen, Expressions, Beispieldaten und Workflow-Exporte regelt de
 
 ## Buchstil
 
+- **Stimme:** Vor dem Schreiben oder Überarbeiten von Kapiteltext den Skill `kurs-stimme` laden (Repo `kirenz/agents-skills`: Satzbau, KI-Marker, Redaktions-Pass). Wo er den Punkten hier widerspricht, gelten diese.
 - **Wir-Form** im sichtbaren Text („Wir öffnen den Editor …“), daneben beschreibende Sätze ohne Anrede („Drei Knoten reichen für den Anfang“). Kein du, kein Sie, kein „man“. Folien und Sprechernotizen sind indirekt formuliert, beim Übertragen also bewusst umschreiben.
 - **Eine Lektion = ein Kapitel**, 5 bis 15 Minuten Lernzeit, ein H1 und ein Konzept. Mit einem zweiten Konzept oder einem Begriff samt drei Anwendungsfällen sind es zwei Lektionen. Slugs in kebab-case, beschreibend, ohne `modul-01` oder `lesson-01`.
 - **Callouts:** `.callout-tip` für Faustregeln und Analogien (längere mit `collapse="true"`), `.callout-note` für Hintergrund und Querverweise, `.callout-important` für Sicherheit und häufige Fallstricke. Höchstens fünf je Kapitel, sonst das Kapitel teilen. Ein Titel ist bei `tip` und `important` Pflicht, bei `note` empfohlen.
 - **Analogien** aus dem Berufsalltag (Werkstatt, Bibliothek, Büro, Küche, Labor, Kontrollraum), eine je Hauptbegriff. Keine Märchen, Cartoon-Tiere, Superhelden, Videospiele oder Kindergarten-Beispiele.
-- **Code** erklärt der Callout direkt danach.
+- **Code** wird direkt danach erklärt, als Liste („Erläuterung:“) oder im Callout.
 - **Ton** sachlich, ohne Superlative und Werbesprache. Englische Begriffe nur, wenn sie der etablierte Fachbegriff sind, und dann im selben Satz erklärt. Emojis nur als Status in Tabellen (✅ 🟡).
 - **Nur im Deck, nie im Buch:** `::: {.notes}`, Reveal.js-Klassen wie `.stage`, `.fragment`, `.codewindow`, `.key-badge` und Bild-Prompts (`<!-- image: … -->`).
 
@@ -31,7 +32,7 @@ Feld- und Knotennamen, Expressions, Beispieldaten und Workflow-Exporte regelt de
 Wird im Kapitel etwas selbst gebaut, gilt diese Reihenfolge der Abschnitte:
 
 1. Einleitung in ein bis zwei Sätzen, Anknüpfung an das vorige Kapitel
-2. `## Zielbild`: Bild oder D2-Diagramm des fertigen Ergebnisses, kurze Liste der Stationen
+2. `## Zielbild`: Bild des fertigen Ergebnisses, kurze Liste der Stationen
 3. `## Schnellstart per Import` (optional): Verweis auf die JSON- oder Code-Datei, als alternativer Einstieg vor dem Bauteil
 4. `## Schritt für Schritt selbst bauen`: Vorbereitung, dann `### Schritt 1`, `### Schritt 2` und so weiter
 5. `## Fehler diagnostizieren`: Tabelle mit Symptom, wahrscheinlicher Ursache und nächstem Prüfschritt
@@ -41,12 +42,11 @@ Wird im Kapitel etwas selbst gebaut, gilt diese Reihenfolge der Abschnitte:
 - **Kein Vorgriff** auf spätere Kapitel, auch kein Abschnitt „Wie es weitergeht“. Solche Verweise veralten, sobald sich die Reihenfolge ändert. Was später wieder aufgenommen wird, wird dort beschrieben.
 - **Vorbild** für den Aufbau: `first-workflows/first-workflow.qmd`.
 
-## D2-Diagramme
+## Abbildungen
 
-Quelle ist die `.d2`-Datei in `d2/`, für Buch und Folien gemeinsam. Eine vorhandene Datei kopieren (etwa `d2/m02-workflow-overview.d2`), anpassen, mit `scripts/render_d2.sh` rendern (vor jedem Commit, erfasst nur Dateien direkt in `d2/`), einbinden als `![Bildunterschrift in einem Satz.](../d2/<name>.svg){#fig-<slug> width="80%"}` (`70%` bei drei Knoten).
+Neue Abbildungen entstehen als SVG aus Python-Skripten ohne Abhängigkeiten, eines je Buchteil (`scripts/build_*.py`). Ausnahme sind die BPMN-Diagramme unter `images/bpmn/`, das sind Exporte aus bpmn-js. Text oder Aufbau im Skript ändern und neu erzeugen, die SVG nie von Hand bearbeiten. Stil und Farbwerte stehen im Kopf von `scripts/build_agent_figures.py`: weißer Grund, Inter, Akzent `#0052ff`, Schrift mindestens 16 px, Titel 20 px, Grün und Rot nur für Richtig und Falsch, Gelb für Rückfragen und Vorsicht. Nachgezeichnete n8n-Ansichten kommen aus `scripts/n8n_darstellung.py` und tragen den Hinweis „Darstellung nach n8n, kein Screenshot“.
 
-- **Farben:** Knoten weiß (`#ffffff`) mit Rahmen `#e4e4e7`, Kanten `#a1a1aa`, genau ein Akzentknoten in `#18181b` mit Schrift `#fafafa` und `bold: true`. Übrige Schrift `#18181b`. Keine weiteren Farben.
-- **Form:** `border-radius: 8`, `stroke-width: 1` für Knoten, `2` für Kanten und Akzentknoten, höchstens sechs Knoten.
+**D2 nur noch im Bestand:** `d2/n8n-orchestrierung.d2` im Buch und die Diagramme des alten Videodecks. Quelle ändern, mit `scripts/render_d2.sh` rendern (erfasst nur Dateien direkt in `d2/`), Farben beibehalten: Knoten weiß mit Rahmen `#e4e4e7`, Kanten `#a1a1aa`, genau ein Akzentknoten in `#18181b` mit Schrift `#fafafa`, höchstens sechs Knoten.
 
 ## Prüfen
 

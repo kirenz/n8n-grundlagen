@@ -39,7 +39,7 @@ Aus der übergebenen Agenda (`agenda-template.md`-Format oder freier Text) ein n
 6. **Speaker-Notes pro Folie** als `::: {.notes}`-Block direkt unter der Folie. Vollständig formuliert, **immer in indirekter Ansprache** (siehe ALTPROFIL.md → Disziplin-Regel 1). Regiehinweise nur in eckigen Klammern (`[KLICK]`, `[PAUSE]`).
 7. **Quellen** für Zahlen / Studien / Behauptungen via `Quelle: @citationKey` im `::: {.sources}`-Block. Keys müssen in `references.bib` existieren.
 8. **Validieren**: `uv run python scripts/validate_deck.py video-<slug>.qmd`. Errors beheben, Warnings (Rhythmus, Buch-Brücke) prüfen.
-9. **Bilder generieren** — Pfad A (Gemini, automatisch) oder Pfad B (GPT-Image-2 via Codex):
+9. **Bilder generieren** — Pfad A (OpenAI Images API, automatisch) oder Pfad B (GPT-Image-2 via Codex):
    - `uv run python scripts/generate_images.py video-<slug>.qmd`
    - oder `uv run python scripts/export_image_prompts.py video-<slug>.qmd` und die `exports/image-prompts-<slug>.md` in Codex bearbeiten.
    Anschließend `quarto render video-<slug>.qmd`.

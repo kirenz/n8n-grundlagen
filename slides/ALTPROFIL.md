@@ -29,7 +29,7 @@ Wenn ein generiertes Slide-Deck zur Feinjustierung vorliegt — oder, in Altfäl
 6. **Bild-Blöcke** als HTML-Kommentar direkt über Stage-/Hero-/Anschauung-/Media-Split-Folien.
 7. **Speaker-Notes** pro Folie als `::: {.notes}`-Block — **immer in indirekter Ansprache**, kein "du"/"Sie"/"man". Beim Übertrag aus Buch-Prosa: Wir-Form bewusst zu indirekter Ansprache umformulieren.
 8. **Validieren**: `uv run python scripts/validate_deck.py <deck>.qmd`. Errors beheben, Warnings prüfen.
-9. **Bilder generieren** wahlweise via Gemini (`generate_images.py`) oder Codex-Export (`export_image_prompts.py`).
+9. **Bilder generieren** wahlweise über die OpenAI Images API (`generate_images.py`) oder Codex-Export (`export_image_prompts.py`).
 10. **Rendern**: `quarto render <deck>.qmd`.
 
 Output: nur der Inhalt der `.qmd`. Keine zusätzlichen Erklärungen.
@@ -316,11 +316,11 @@ Diese sechs Profile sind das Standardrepertoire:
 
 Beide Pfade nutzen dieselben Profile.
 
-- **Pfad A — automatisch via Gemini 3 Pro Image**:
+- **Pfad A — automatisch über die OpenAI Images API** (Schlüssel und Modell: Kopf von `scripts/openai_images.py`):
   ```
   uv run python scripts/generate_images.py <deck>.qmd
   ```
-  Liest die `<!-- image: ... -->`-Blöcke, lädt das Profil, ruft Gemini auf, schreibt nach `../images/` (Mono-Repo-Root).
+  Liest die `<!-- image: ... -->`-Blöcke, lädt das Profil, ruft die API auf, schreibt nach `../images/` (Mono-Repo-Root).
 
 - **Pfad B — manuell via GPT-Image-2 in Codex/ChatGPT**:
   ```
@@ -438,7 +438,7 @@ Standard ist Buch-First (siehe oben). Eine Lesson durchläuft zwei Phasen — er
 7. **Speaker-Notes** pro Folie in indirekter Ansprache. Beim Übertrag aus Buch-Prosa: Wir-Form bewusst zu indirekter Ansprache umformulieren — nicht 1:1.
 8. **Buch-Brücke** ergänzen, falls `chapter_slug` gesetzt.
 9. **Validieren**: `uv run python scripts/validate_deck.py <modul>/<lesson>.qmd` aus `slides/`. Errors beheben, Warnings inhaltlich prüfen.
-10. **Bilder erzeugen** über Pfad A (Gemini) oder Pfad B (Codex/GPT-Image-2).
+10. **Bilder erzeugen** über Pfad A (OpenAI Images API) oder Pfad B (Codex/GPT-Image-2).
 11. **Rendern**: `quarto render slides/<modul>/<lesson>.qmd` aus dem Repo-Root. Sichtkontrolle im Browser.
 
 Output an den Nutzer: nur die fertige `slides/<modul>/<lesson>.qmd`. Keine Meta-Erklärungen.

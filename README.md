@@ -35,7 +35,7 @@ Der Kurs vermittelt das deterministische Fundament von n8n: Plattform einordnen,
 ├── infra/                   # Hosting-Setup für Demo-Instanzen
 ├── workflows/               # n8n-Workflows als JSON-Export
 ├── images/                  # Buch-Bilder (Diagramme, Screenshots)
-├── d2/                      # D2-Diagramm-Quellen + gerenderte SVGs
+├── d2/                      # D2-Diagramme im Bestand (Buch: 1, altes Videodeck)
 └── scripts/                 # Bau-Skripte für Bilder, Diagramme und Workflows
 ```
 
