@@ -1,6 +1,6 @@
 # Altprofil: Regelwerk für Decks im Stage- und Schreibtisch-Muster
 
-Gilt nur für `video-n8n-grundlagen.qmd` und die Vorlagen dieses Musters (`slides-template.qmd`, `elements.qmd`, `redesign/`). Die aktuellen Kursdecks in `kurs/` folgen dem Hausstil KI-Grundlagen, siehe [`AGENTS.md`](AGENTS.md). Muster in `elements.qmd` nicht löschen oder umbenennen, `ALLOWED_CLASSES` in `scripts/qmd_utils.py` nur zusammen mit einer Demo in `elements.qmd` erweitern, `uv run pytest -q` muss grün bleiben.
+Gilt nur für `video-n8n-grundlagen.qmd` und die Vorlagen dieses Musters (`slides-template.qmd`, `elements.qmd`, `redesign/`). Die aktuellen Kursdecks in `kurs/` folgen dem Hausstil KI-Grundlagen, siehe [`AGENTS.md`](AGENTS.md). Muster in `elements.qmd` nicht löschen oder umbenennen, `ALLOWED_CLASSES` in `scripts/qmd_utils.py` nur zusammen mit einer Demo in `elements.qmd` erweitern, `uv run pytest -q` muss grün bleiben. Korrekturen direkt in der `.qmd` machen: Die Abschnitte „Buch-First-Workflow ist Standard“ und „Workflow im Detail“ beschreiben, wie Decks in diesem Muster einmal entstanden sind. Den Generator `scripts/generate_slides.py` hier nicht aufrufen, der Grund steht in [`../AGENTS.md`](../AGENTS.md).
 
 ---
 
