@@ -3,7 +3,7 @@
 Ein Deck je Lektion der Plattform (kurse.kirenz.de, Kurs `n8n-grundlagen`). Die Decks sind
 Grundlage für den Folien-Reiter und die Screencasts der Lektionen. Für diesen Ordner gilt der
 Hausstil KI-Grundlagen (dunkle Bühne, Klickgrafiken, Notizen als Regie), nicht das ältere
-Regelwerk in `slides/AGENTS.md`.
+Regelwerk in `slides/ALTPROFIL.md`.
 
 | Deck | Lektion (Slug) |
 |---|---|

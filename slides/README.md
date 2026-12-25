@@ -1,5 +1,6 @@
-# slides/ — Lernplattform-Decks
+# Folien
 
-Dieses Verzeichnis hält die aus den Buch-Modulen abgeleiteten Workshop-Decks der Lernplattform, ein `.qmd` pro Modul auf gleicher Ebene (z. B. `agentic-ai.qmd` zum gleichnamigen Buch-Modul). Das kanonische Regelwerk ist [`AGENTS.md`](AGENTS.md), die Pattern-Bibliothek liegt in [`elements.qmd`](elements.qmd), und das Vorbild für neue Module ist [`agentic-ai.qmd`](agentic-ai.qmd): Opener-Stage plus acht Chapter-Opener mit jeweils 3 bis 5 Desktop-Folien, eingestreuten Anschauung-Stages, Closing-Beat, Buch-Brücke und Literatur.
+- `kurs/`: aktuelle Kursdecks im Hausstil KI-Grundlagen, eines je Lektion, siehe [`kurs/README.md`](kurs/README.md).
+- Alles andere gehört zum alten Muster: `video-n8n-grundlagen.qmd` (Deck des früheren Gesamtkurses), Vorlage, Pattern-Bibliothek, Bildprofile und Prüfskripte. Die Regeln dafür stehen in [`ALTPROFIL.md`](ALTPROFIL.md).
 
-Pflicht vor jedem Commit: `uv run python scripts/validate_deck.py <deck>.qmd` und `quarto render slides/<deck>.qmd` aus dem Repo-Root, plus ein Cross-Check, dass alle im Deck zitierten Keys in `slides/references.bib` existieren (die Slides-bib ist eigenständig und wird bei Bedarf aus der Root-`references.bib` ergänzt).
+Die alten Decks zitieren aus `references.bib` in diesem Ordner, unabhängig von der Literaturdatei im Repo-Root.
